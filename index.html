@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasar Desain Grafis</title>
+    <style>
+        /* ================= CSS RESET & VARIABLES ================= */
+        :root {
+            --primary-color: #1e40af; /* Blue 800 */
+            --secondary-color: #3b82f6; /* Blue 500 */
+            --accent-color: #f59e0b; /* Amber 500 */
+            --bg-main: #f8fafc; /* Slate 50 */
+            --bg-card: #ffffff;
+            --text-dark: #0f172a; /* Slate 900 */
+            --text-light: #64748b; /* Slate 500 */
+            --white: #ffffff;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================= TYPOGRAPHY ================= */
+        h1, h2, h3, h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; color: var(--text-dark); }
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-light); }
+
+        /* ================= NAVIGATION ================= */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area h1 { color: var(--white); font-size: 1.2rem; margin: 0; }
+        .logo-area p { color: #bfdbfe; font-size: 0.8rem; margin: 0; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--secondary-color);
+        }
+
+        .nav-controls { display: flex; gap: 10px; }
+        .icon-btn {
+            background: none;
+            border: 1px solid #bfdbfe;
+            color: var(--white);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .icon-btn:hover { background-color: var(--secondary-color); }
+        .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* ================= PROGRESS BAR ================= */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            position: fixed;
+            top: 70px; /* Below header */
+            z-index: 999;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        main {
+            padding: 100px 5% 50px;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-page { display: none; animation: fadeIn 0.5s ease; }
+        .section-page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= PAGE TURN ANIMATION ================= */
+        .page-turn-next-out { animation: turnNextOut 0.4s forwards ease-in; transform-origin: left center; }
+        .page-turn-next-in { animation: turnNextIn 0.4s forwards ease-out; transform-origin: right center; }
+        .page-turn-prev-out { animation: turnPrevOut 0.4s forwards ease-in; transform-origin: right center; }
+        .page-turn-prev-in { animation: turnPrevIn 0.4s forwards ease-out; transform-origin: left center; }
+
+        @keyframes turnNextOut { 0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } 100% { transform: perspective(1200px) rotateY(-90deg); opacity: 0; } }
+        @keyframes turnNextIn { 0% { transform: perspective(1200px) rotateY(90deg); opacity: 0; } 100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } }
+        @keyframes turnPrevOut { 0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } 100% { transform: perspective(1200px) rotateY(90deg); opacity: 0; } }
+        @keyframes turnPrevIn { 0% { transform: perspective(1200px) rotateY(-90deg); opacity: 0; } 100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } }
+
+        /* ================= COMPONENTS ================= */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        .btn:hover { background-color: var(--secondary-color); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background-color: var(--primary-color); color: var(--white); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ================= BERANDA SECTION ================= */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h2 { font-size: 2.5rem; line-height: 1.2; }
+        .hero-img { flex: 1; min-width: 300px; text-align: center; }
+        .hero-img img { max-width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .stat-card { text-align: center; padding: 1.5rem; border-left: 4px solid var(--accent-color); }
+        .stat-card h3 { font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem; }
+
+        /* ================= MATERI SECTION ================= */
+        .materi-container { display: flex; flex-direction: column; gap: 2rem; }
+        .materi-content { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+        .materi-text { flex: 1; min-width: 300px; font-size: 1.1rem; }
+        .materi-visual { flex: 1; min-width: 300px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); position: relative;}
+        .materi-visual img { width: 100%; display: block; object-fit: cover; }
+        
+        .audio-btn {
+            position: absolute; bottom: 10px; right: 10px;
+            background: var(--accent-color); color: white; border: none;
+            padding: 10px; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-md);
+        }
+
+        .materi-nav { display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; }
+
+        /* ================= LATIHAN SECTION ================= */
+        .quiz-container { max-width: 800px; margin: 0 auto; }
+        .question-box { margin-bottom: 2rem; }
+        .options-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+        .option-btn {
+            background-color: var(--bg-main); border: 2px solid #cbd5e1;
+            padding: 1rem; border-radius: var(--radius-md); text-align: left;
+            cursor: pointer; transition: var(--transition); font-size: 1rem; color: var(--text-dark);
+        }
+        .option-btn:hover { border-color: var(--secondary-color); background-color: #eff6ff; }
+        .option-btn.correct { background-color: #d1fae5; border-color: var(--success); }
+        .option-btn.wrong { background-color: #fee2e2; border-color: var(--danger); }
+
+        /* Matching Game */
+        .match-container { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;}
+        .match-column { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-width: 250px;}
+        .match-item {
+            padding: 1rem; background: var(--bg-main); border: 2px solid #cbd5e1;
+            border-radius: var(--radius-md); cursor: pointer; text-align: center;
+            transition: var(--transition); user-select: none;
+        }
+        .match-item.selected { border-color: var(--accent-color); background-color: #fef3c7; transform: scale(1.02); }
+        .match-item.matched { background-color: #d1fae5; border-color: var(--success); opacity: 0.7; cursor: default; }
+
+        .score-display { text-align: center; padding: 2rem; font-size: 1.5rem; font-weight: bold; }
+
+        /* ================= REFLEKSI SECTION ================= */
+        textarea {
+            width: 100%; height: 150px; padding: 1rem; border: 2px solid #cbd5e1;
+            border-radius: var(--radius-md); resize: vertical; font-size: 1rem; margin-bottom: 1rem;
+        }
+        textarea:focus { outline: none; border-color: var(--secondary-color); }
+        .motivation-box { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2rem; border-radius: var(--radius-lg); text-align: center; margin-top: 2rem;}
+
+        /* ================= PENGEMBANG SECTION ================= */
+        .profile-card { text-align: center; max-width: 500px; margin: 0 auto; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 4px solid var(--secondary-color); }
+        .social-links { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+        /* ================= CUSTOM MODAL (MESSAGE BOX) ================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box { background: white; padding: 2rem; border-radius: var(--radius-lg); text-align: center; max-width: 400px; width: 90%; transform: scale(0.9); transition: transform 0.3s; }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-box h3 { margin-bottom: 1rem; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            header { flex-wrap: wrap; padding: 1rem; }
+            .menu-toggle { display: block; }
+            nav ul {
+                display: none; width: 100%; flex-direction: column; gap: 0.5rem; margin-top: 1rem;
+                background-color: var(--primary-color); padding: 1rem 0; border-radius: var(--radius-md);
+            }
+            nav ul.show { display: flex; }
+            .nav-controls { margin-left: auto; margin-right: 1rem; }
+            .hero-text h2 { font-size: 2rem; }
+            .materi-content { flex-direction: column; }
+            .match-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo-area">
+            <div>
+                <h1 style="font-size: 1.3rem;">Dasar Desain Grafis</h1>
+            </div>
+        </div>
+        
+        <div class="nav-controls">
+            <button class="icon-btn" id="btnBgm" title="BGM On/Off" onclick="toggleBGM()">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </button>
+            <button class="icon-btn" id="btnFullscreen" title="Full Screen" onclick="toggleFullScreen()">
+                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+            </button>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+
+        <nav>
+            <ul id="navMenu">
+                <li><a onclick="navigateTo('beranda')" class="nav-link active" data-target="beranda">Beranda</a></li>
+                <li><a onclick="navigateTo('materi')" class="nav-link" data-target="materi">Materi</a></li>
+                <li><a onclick="navigateTo('latihan')" class="nav-link" data-target="latihan">Latihan</a></li>
+                <li><a onclick="navigateTo('refleksi')" class="nav-link" data-target="refleksi">Refleksi</a></li>
+                <li><a onclick="navigateTo('pengembang')" class="nav-link" data-target="pengembang">Pengembang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="mainProgressBar"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- 1. BERANDA -->
+        <section id="beranda" class="section-page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h2>Selamat Datang di Dunia Desain Grafis!</h2>
+                    <p>Pelajari konsep, elemen, dan prinsip dasar desain grafis secara interaktif. Tingkatkan kreativitasmu dan persiapkan diri menjadi desainer profesional masa depan.</p>
+                    <button class="btn" onclick="navigateTo('materi')">Mulai Belajar Sekarang <svg width="20" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9v-18z"/></svg></button>
+                </div>
+                <div class="hero-img">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ilustrasi Desain Grafis" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZTJlOGYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzY0NzQ4YiIgZmlsbC1hbmNob3I9Im1pZGRsZSI+SWx1c3RyYXNpIERlc2FpbiBHcmFmaXM8L3RleHQ+PC9zdmc+'">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Progress Belajarmu</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="statMateri">0%</h3>
+                        <p class="text-muted">Materi Dibaca</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statLatihan">0/0</h3>
+                        <p class="text-muted">Skor Latihan</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statStatus">Belum Mulai</h3>
+                        <p class="text-muted">Status</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MATERI -->
+        <section id="materi" class="section-page">
+            <div class="card materi-container">
+                <div class="materi-header">
+                    <h2 id="materiTitle">Judul Materi</h2>
+                    <span class="text-muted" id="materiCounter">Halaman 1 / X</span>
+                </div>
+                
+                <div class="materi-content">
+                    <div class="materi-text" id="materiText">
+                        <!-- Content injected by JS -->
+                    </div>
+                    <div class="materi-visual">
+                        <img id="materiImg" src="" alt="Visual Materi" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZTJlOGYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzY0NzQ4YiIgZmlsbC1hbmNob3I9Im1pZGRsZSI+R2FtYmFyIE1hdGVyaTwvdGV4dD48L3N2Zz4='">
+                        <button class="audio-btn" onclick="playTTS()" title="Dengarkan Penjelasan">
+                            <svg width="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="materi-nav">
+                    <button class="btn btn-outline" id="btnPrevMateri" onclick="changeMateri(-1)">← Sebelumnya</button>
+                    <button class="btn" id="btnNextMateri" onclick="changeMateri(1)">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LATIHAN INTERAKTIF -->
+        <section id="latihan" class="section-page">
+            <div class="card quiz-container" id="quizContainer">
+                <h2>Latihan Pemahaman</h2>
+                <p class="text-muted">Uji pengetahuanmu setelah membaca materi.</p>
+                <button class="btn" onclick="startQuiz()" style="margin-top: 1rem;">Mulai Latihan</button>
+            </div>
+
+            <!-- Quiz Play Area (Hidden initally) -->
+            <div class="card quiz-container" id="quizPlay" style="display: none;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span id="quizCounter" class="text-muted">Soal 1 / 5</span>
+                    <span id="quizScoreDisplay" class="text-muted">Skor: 0</span>
+                </div>
+                
+                <!-- Dynamic Content (MCQ/TF or Match) -->
+                <div id="quizQuestionArea"></div>
+
+                <div class="materi-nav" style="margin-top: 2rem;">
+                    <button class="btn" id="btnNextQuiz" onclick="nextQuiz()" style="display:none; margin-left: auto;">Soal Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. REFLEKSI -->
+        <section id="refleksi" class="section-page">
+            <div class="card">
+                <h2>Refleksi Pembelajaran</h2>
+                <p>Apa yang telah kamu pelajari dari materi Dasar Desain Grafis hari ini? Tuliskan kesimpulan singkatmu di bawah ini.</p>
+                <textarea id="refleksiText" placeholder="Tuliskan kesimpulan dan perasaanmu belajar desain grafis hari ini..."></textarea>
+                <button class="btn" onclick="saveRefleksi()">Simpan Jurnal Belajar</button>
+            </div>
+
+            <div class="motivation-box" id="motivationBox" style="display: none;">
+                <h3>Luar Biasa! 🚀</h3>
+                <p>Kamu telah menyelesaikan materi Dasar Desain Grafis. Teruslah berlatih, karena desainer hebat tidak lahir dalam semalam, melainkan dari ribuan jam latihan dan eksplorasi. SMK Bisa!</p>
+            </div>
+        </section>
+
+        <!-- 5. PENGEMBANG -->
+        <section id="pengembang" class="section-page">
+            <div class="card profile-card">
+                <h2>Profil Pengembang</h2>
+                <div style="margin-top: 2rem;">
+                    <img src="https://images.unsplash.com/photo-1513258496099-481620d4ce8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Foto Pengembang" class="profile-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZTJlOGYwIj48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxNTAiIHI9IjE1MCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2NDc0OGIiIGZpbGwtYW5jaG9yPSJtaWRkbGUiPlByb2ZpbDwvdGV4dD48L3N2Zz4='">
+                    <h3>HARMIDA GUSNIA PUTRI</h3>
+                    <p class="text-muted">Pengembang E-Book Interaktif</p>
+                    <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+                    <p>Aplikasi E-Book Interaktif ini dikembangkan sebagai media pembelajaran mandiri mata pelajaran Dasar Desain Grafis. Dirancang untuk meningkatkan pengalaman belajar siswa melalui pendekatan interaktif, modern, dan menyenangkan.</p>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline" onclick="playSfx()">Hubungi Saya</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Dialog -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <h3 id="modalTitle">Pesan</h3>
+            <p id="modalMessage">Pesan text disini.</p>
+            <button class="btn" onclick="closeModal()" style="margin-top: 1.5rem; width: 100%; justify-content: center;">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Data (Web Audio API will be used for SFX, HTML Audio for BGM fallback) -->
+    <audio id="bgmAudio" loop>
+        <!-- Menggunakan lo-fi background music yang free -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* ==========================================
+           STATE & DATA
+           ========================================== */
+        
+        let currentState = {
+            section: 'beranda',
+            materiIndex: 0,
+            materiProgress: [],
+            quizScore: 0,
+            quizCompleted: false,
+            bgmPlaying: false
+        };
+
+        const materiData = [
+            {
+                title: "1. Pengertian Desain Grafis",
+                content: "<p>Desain grafis adalah bentuk komunikasi visual yang menggunakan elemen-elemen seperti tipografi, fotografi, dan ilustrasi untuk menyampaikan informasi atau pesan tertentu secara efektif.</p><p>Seorang desainer grafis bertugas merancang solusi visual untuk memecahkan masalah komunikasi, baik dalam bentuk cetak maupun digital.</p>",
+                img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Desain grafis adalah bentuk komunikasi visual yang menggunakan elemen gambar dan teks untuk menyampaikan informasi secara efektif."
+            },
+            {
+                title: "2. Unsur Desain: Garis (Line)",
+                content: "<p>Garis adalah elemen paling dasar dalam desain grafis. Secara teknis, garis adalah titik yang bergerak dan saling terhubung.</p><p>Garis tidak hanya membagi ruang, tetapi juga dapat mengarahkan pandangan mata (directional), memberikan penekanan (emphasis), atau menciptakan tekstur. Garis lurus memberi kesan kaku dan formal, sedangkan garis lengkung memberi kesan luwes dan dinamis.</p>",
+                img: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Garis adalah elemen paling dasar yang berfungsi membagi ruang, mengarahkan pandangan mata, dan memberikan penekanan."
+            },
+            {
+                title: "3. Unsur Desain: Bentuk (Shape)",
+                content: "<p>Bentuk tercipta ketika ujung sebuah garis bertemu dengan titik awalnya, membentuk area dua dimensi yang tertutup.</p><p>Bentuk terbagi menjadi dua: <b>Bentuk Geometris</b> (lingkaran, persegi, segitiga) yang terukur dan berkesan formal, serta <b>Bentuk Organik</b> (seperti bentuk daun, awan, atau bercak) yang lebih natural, tidak teratur, dan luwes.</p>",
+                img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Bentuk adalah area tertutup yang dibatasi garis. Terbagi menjadi bentuk geometris yang kaku dan bentuk organik yang natural."
+            },
+            {
+                title: "4. Unsur Desain: Warna (Color)",
+                content: "<p>Warna adalah elemen yang paling kuat dalam menarik perhatian dan membangkitkan emosi/psikologi audiens.</p><p>Pemilihan palet warna yang tepat menentukan 'mood' sebuah desain. Misalnya, warna biru merepresentasikan kepercayaan dan profesionalisme, merah untuk energi dan keberanian, sedangkan hijau erat kaitannya dengan alam dan ketenangan. Warna juga membedakan hierarki informasi.</p>",
+                img: "https://images.unsplash.com/photo-1502691857118-805def9cb84a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Warna adalah elemen visual paling kuat untuk membangkitkan emosi, mengatur mood, dan menarik perhatian audiens."
+            },
+            {
+                title: "5. Unsur Desain: Ruang (Space)",
+                content: "<p>Ruang atau <i>White Space</i> / <i>Negative Space</i> adalah area kosong di sekitar objek atau elemen desain lainnya.</p><p>Memberikan ruang kosong bukanlah hal yang sia-sia, melainkan sangat penting agar desain tidak terlihat sesak. Ruang memberikan 'napas' bagi desain, menyoroti elemen utama, dan meningkatkan keterbacaan teks (legibility).</p>",
+                img: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Ruang atau White Space adalah area kosong di sekitar objek yang berfungsi memberikan napas pada desain agar tidak terlihat sesak."
+            },
+            {
+                title: "6. Prinsip Desain: Keseimbangan (Balance)",
+                content: "<p>Keseimbangan mengatur bobot visual suatu elemen sehingga desain terlihat stabil. Ada dua jenis keseimbangan utama:</p><ul><li><b>Simetris (Symmetrical):</b> Bobot terbagi rata antara sisi kiri dan kanan (seperti bercermin). Terkesan formal dan klasik.</li><li><b>Asimetris (Asymmetrical):</b> Susunan tidak sama persis di kedua sisi, namun secara visual tetap stabil berkat permainan ukuran atau warna. Terkesan lebih modern dan dinamis.</li></ul>",
+                img: "https://images.unsplash.com/photo-1534069818815-546dbf7311ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Keseimbangan membuat desain terlihat stabil. Bisa bersifat simetris yang terbagi rata, atau asimetris yang dinamis namun tetap stabil."
+            },
+            {
+                title: "7. Prinsip Desain: Kontras (Contrast)",
+                content: "<p>Kontras digunakan untuk membedakan elemen satu dengan yang lainnya dan untuk menonjolkan bagian yang paling penting (<i>Focal Point</i>).</p><p>Kontras bisa diciptakan melalui perbedaan ukuran (besar vs kecil), perbedaan warna (gelap vs terang), atau jenis font. Tanpa kontras, desain akan terlihat monoton dan audiens akan kebingungan mencari informasi utamanya.</p>",
+                img: "https://images.unsplash.com/photo-1605806616949-1e87b487bc2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Kontras diciptakan melalui perbedaan warna atau ukuran yang mencolok, berfungsi untuk menonjolkan fokus utama desain."
+            },
+            {
+                title: "8. Prinsip Desain: Kesatuan (Unity)",
+                content: "<p>Kesatuan mengacu pada bagaimana semua elemen desain (teks, gambar, warna) bekerja sama untuk membentuk pesan yang koheren.</p><p>Desain yang memiliki kesatuan yang baik tidak terlihat seperti kumpulan objek acak. Elemen-elemen ini diikat dengan gaya font yang konsisten, palet warna senada, atau jarak (margin) yang selaras di seluruh halaman.</p>",
+                img: "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Kesatuan adalah prinsip yang memastikan semua elemen desain saling mendukung dan terlihat harmonis sebagai satu karya utuh."
+            },
+            {
+                title: "9. Software: Berbasis Vektor",
+                content: "<p>Dalam industri grafis, format Vektor sangat penting. Gambar vektor menggunakan perhitungan matematis (kurva dan garis), sehingga resolusinya tidak akan pernah pecah (pixelated) meski diperbesar hingga seukuran baliho raksasa.</p><p>Software ini ideal untuk merancang <b>Logo, Ikon, Kartu Nama,</b> dan <b>Ilustrasi</b>. <br><i>Contoh Aplikasi: Adobe Illustrator, CorelDRAW, dan Affinity Designer.</i></p>",
+                img: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Software berbasis vektor menggunakan hitungan matematis, sehingga gambar tidak akan pecah saat diperbesar. Cocok untuk membuat logo."
+            },
+            {
+                title: "10. Software: Berbasis Bitmap (Raster)",
+                content: "<p>Berbeda dengan vektor, Bitmap terbentuk dari kumpulan titik-titik warna yang disebut <b>Pixel</b>. Format ini kaya akan warna dan gradasi yang sangat halus.</p><p>Kelemahannya, gambar akan terlihat buram/pecah jika diperbesar melewati batas resolusinya. Software jenis ini dikhususkan untuk <b>Digital Imaging, Manipulasi Foto,</b> dan <b>Lukisan Digital</b>. <br><i>Contoh Aplikasi: Adobe Photoshop, GIMP, dan Procreate.</i></p>",
+                img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Software berbasis bitmap atau raster terbentuk dari pixel. Sangat cocok digunakan untuk manipulasi foto dan lukisan digital."
+            },
+            {
+                title: "11. Penerapan: Identitas Visual (Branding)",
+                content: "<p>Penerapan mendasar dari desain grafis adalah membangun wajah dari sebuah merek atau perusahaan agar mudah dikenali oleh publik.</p><p>Ini meliputi pembuatan <b>Logo, Kartu Nama, Kop Surat, Pedoman Warna (Brand Guidelines),</b> hingga desain seragam karyawan. Desainer bertugas merangkum visi-misi perusahaan ke dalam satu bentuk visual ikonik yang profesional.</p>",
+                img: "https://images.unsplash.com/photo-1634942537034-2b96cb838bb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Penerapan identitas visual meliputi pembuatan logo, kartu nama, dan brand guidelines untuk membangun citra sebuah perusahaan."
+            },
+            {
+                title: "12. Penerapan: Periklanan (Advertising)",
+                content: "<p>Desain grafis adalah ujung tombak dalam strategi pemasaran. Desainer bertugas membujuk konsumen melalui visual yang menarik perhatian.</p><p>Karya pada bidang ini sangat beragam, mulai dari media cetak seperti <b>Brosur, Billboard, Poster,</b> hingga media digital seperti <b>Banner Website, Iklan Media Sosial (Instagram Ads),</b> dan <b>Email Marketing</b>.</p>",
+                img: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "Dalam periklanan, desain grafis digunakan untuk membuat poster, baliho, brosur, hingga konten pemasaran di media sosial."
+            },
+            {
+                title: "13. Penerapan: UI/UX Design",
+                content: "<p>Di era digital, desain tidak hanya tentang apa yang dicetak, tapi juga apa yang disentuh di layar pintar. Ini memunculkan bidang <i>User Interface (UI)</i> dan <i>User Experience (UX)</i>.</p><p>UI fokus pada estetika tata letak tombol, warna, dan tipografi dalam sebuah Aplikasi HP atau Website. Sedangkan UX memastikan alur penggunaan aplikasi tersebut mudah, nyaman, dan tidak membingungkan pengguna (user-friendly).</p>",
+                img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                tts: "UI UX Design fokus pada perancangan tampilan visual dan pengalaman pengguna pada antarmuka aplikasi smartphone dan website."
+            }
+        ];
+
+        const quizData = [
+            {
+                type: 'mcq',
+                question: "1. Aplikasi di bawah ini yang digunakan khusus untuk mengolah gambar berbasis Bitmap/Raster adalah...",
+                options: ["CorelDRAW", "Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign"],
+                answer: 2
+            },
+            {
+                type: 'tf',
+                question: "2. Benar atau Salah: Vektor adalah gambar yang terbentuk dari kumpulan pixel dan akan pecah jika diperbesar.",
+                options: ["Benar", "Salah"],
+                answer: 1 // 1 is Salah, Vektor tidak pecah, Bitmap yang pecah
+            },
+            {
+                type: 'mcq',
+                question: "3. Prinsip desain yang mengatur perbedaan mencolok antar elemen agar audiens fokus pada objek utama disebut...",
+                options: ["Keseimbangan (Balance)", "Kontras (Contrast)", "Irama (Rhythm)", "Kesatuan (Unity)"],
+                answer: 1
+            },
+            {
+                type: 'match',
+                question: "4. Cocokkan unsur desain di sebelah kiri dengan definisinya di sebelah kanan (Klik bergantian):",
+                left: [
+                    { id: 'l1', text: 'Garis' },
+                    { id: 'l2', text: 'Ruang (Space)' },
+                    { id: 'l3', text: 'Warna' }
+                ],
+                right: [
+                    { id: 'r2', text: 'Jarak antar elemen (White space)' },
+                    { id: 'r3', text: 'Memberikan nuansa emosi' },
+                    { id: 'r1', text: 'Penghubung dua titik' }
+                ],
+                pairs: { 'l1': 'r1', 'l2': 'r2', 'l3': 'r3' }
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let matchState = { selectedLeft: null, selectedRight: null, matchedCount: 0 };
+
+        /* ==========================================
+           AUDIO SYSTEM (Web Audio API & Speech)
+           ========================================== */
+        
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSfx(type = 'click') {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05);
+                    gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                }
+            } catch (e) { console.log('SFX blocked'); }
+        }
+
+        function toggleBGM() {
+            playSfx();
+            const bgm = document.getElementById('bgmAudio');
+            const btn = document.getElementById('btnBgm');
+            
+            if (currentState.bgmPlaying) {
+                bgm.pause();
+                currentState.bgmPlaying = false;
+                btn.style.backgroundColor = 'transparent';
+            } else {
+                bgm.play().catch(e => showModal("Perhatian", "Browser memblokir audio autoplay."));
+                currentState.bgmPlaying = true;
+                btn.style.backgroundColor = 'var(--secondary-color)';
+            }
+        }
+
+        function playTTS() {
+            playSfx();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop current playing
+                const text = materiData[currentState.materiIndex].tts;
+                const msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'id-ID';
+                msg.rate = 0.9; // Slightly slower for learning
+                window.speechSynthesis.speak(msg);
+            } else {
+                showModal("Maaf", "Browser Anda tidak mendukung fitur Suara (Text-to-Speech).");
+            }
+        }
+
+        /* ==========================================
+           NAVIGATION & UI LOGIC
+           ========================================== */
+
+        function navigateTo(sectionId) {
+            playSfx();
+            window.speechSynthesis.cancel(); // Stop audio when changing page
+            
+            // Hide all sections
+            document.querySelectorAll('.section-page').forEach(sec => sec.classList.remove('active'));
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === sectionId) link.classList.add('active');
+            });
+
+            currentState.section = sectionId;
+            updateMainProgress();
+
+            if(window.innerWidth <= 768) {
+                document.getElementById('navMenu').classList.remove('show');
+            }
+
+            // Section specific triggers
+            if(sectionId === 'materi') renderMateri();
+            if(sectionId === 'beranda') updateDashboard();
+        }
+
+        function toggleMenu() {
+            playSfx();
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+
+        function toggleFullScreen() {
+            playSfx();
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    showModal("Error", `Gagal masuk layar penuh: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function closeModal() {
+            playSfx();
+            document.getElementById('customModal').classList.remove('active');
+        }
+
+        function updateMainProgress() {
+            // Calculate total progress based on read material and quiz
+            let readCount = currentState.materiProgress.length;
+            let total = materiData.length + 1; // +1 for quiz/reflection
+            let percent = (readCount / total) * 100;
+            
+            if(currentState.quizCompleted) percent = 100;
+
+            document.getElementById('mainProgressBar').style.width = percent + '%';
+        }
+
+        function updateDashboard() {
+            let readCount = currentState.materiProgress.length;
+            let totalMateri = materiData.length;
+            let percentRead = Math.round((readCount / totalMateri) * 100);
+            
+            document.getElementById('statMateri').innerText = `${percentRead}%`;
+            document.getElementById('statLatihan').innerText = currentState.quizCompleted ? `${currentState.quizScore}/100` : `0/100`;
+            
+            let status = "Belum Mulai";
+            if (percentRead > 0 && percentRead < 100) status = "Sedang Belajar";
+            if (percentRead === 100 && !currentState.quizCompleted) status = "Selesai Materi";
+            if (percentRead === 100 && currentState.quizCompleted) status = "Lulus 🎉";
+            
+            document.getElementById('statStatus').innerText = status;
+        }
+
+        /* ==========================================
+           MATERI LOGIC
+           ========================================== */
+
+        function renderMateri() {
+            const data = materiData[currentState.materiIndex];
+            document.getElementById('materiTitle').innerText = data.title;
+            document.getElementById('materiText').innerHTML = data.content;
+            document.getElementById('materiImg').src = data.img;
+            document.getElementById('materiCounter').innerText = `Halaman ${currentState.materiIndex + 1} dari ${materiData.length}`;
+
+            // Button states
+            document.getElementById('btnPrevMateri').disabled = (currentState.materiIndex === 0);
+            
+            if (currentState.materiIndex === materiData.length - 1) {
+                document.getElementById('btnNextMateri').innerText = "Mulai Latihan →";
+            } else {
+                document.getElementById('btnNextMateri').innerText = "Selanjutnya →";
+            }
+
+            // Track progress
+            if (!currentState.materiProgress.includes(currentState.materiIndex)) {
+                currentState.materiProgress.push(currentState.materiIndex);
+                saveData();
+                updateMainProgress();
+            }
+        }
+
+        function changeMateri(dir) {
+            playSfx();
+            window.speechSynthesis.cancel();
+            
+            if (dir === 1 && currentState.materiIndex === materiData.length - 1) {
+                navigateTo('latihan');
+                return;
+            }
+
+            const content = document.querySelector('.materi-container');
+            
+            // Hapus class animasi sebelumnya
+            content.classList.remove('page-turn-next-out', 'page-turn-next-in', 'page-turn-prev-out', 'page-turn-prev-in');
+
+            // Terapkan animasi keluar (Out) seperti membalik kertas
+            if (dir === 1) {
+                content.classList.add('page-turn-next-out');
+            } else {
+                content.classList.add('page-turn-prev-out');
+            }
+
+            setTimeout(() => {
+                currentState.materiIndex += dir;
+                if (currentState.materiIndex < 0) currentState.materiIndex = 0;
+                if (currentState.materiIndex >= materiData.length) currentState.materiIndex = materiData.length - 1;
+                
+                renderMateri();
+                
+                // Ganti animasi dari keluar menjadi masuk halaman baru (In)
+                content.classList.remove('page-turn-next-out', 'page-turn-prev-out');
+                
+                if (dir === 1) {
+                    content.classList.add('page-turn-next-in');
+                } else {
+                    content.classList.add('page-turn-prev-in');
+                }
+
+                // Bersihkan class animasi setelah transisi selesai
+                setTimeout(() => {
+                    content.classList.remove('page-turn-next-in', 'page-turn-prev-in');
+                }, 400);
+
+            }, 400); // Waktu jeda sesuai dengan durasi CSS @keyframes
+        }
+
+        /* ==========================================
+           QUIZ LOGIC
+           ========================================== */
+
+        function startQuiz() {
+            playSfx();
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('quizPlay').style.display = 'block';
+            currentQuizIndex = 0;
+            currentState.quizScore = 0;
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const qData = quizData[currentQuizIndex];
+            document.getElementById('quizCounter').innerText = `Soal ${currentQuizIndex + 1} / ${quizData.length}`;
+            document.getElementById('quizScoreDisplay').innerText = `Skor: ${currentState.quizScore}`;
+            document.getElementById('btnNextQuiz').style.display = 'none';
+            
+            let html = `<div class="question-box"><h3>${qData.question}</h3>`;
+
+            if (qData.type === 'mcq' || qData.type === 'tf') {
+                html += `<div class="options-grid">`;
+                qData.options.forEach((opt, idx) => {
+                    html += `<button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>`;
+                });
+                html += `</div>`;
+            } else if (qData.type === 'match') {
+                matchState = { selectedLeft: null, selectedRight: null, matchedCount: 0 };
+                html += `<div class="match-container">
+                            <div class="match-column" id="matchLeft">
+                                ${qData.left.map(item => `<div class="match-item left-item" data-id="${item.id}" onclick="selectMatch('left', '${item.id}', this)">${item.text}</div>`).join('')}
+                            </div>
+                            <div class="match-column" id="matchRight">
+                                ${qData.right.map(item => `<div class="match-item right-item" data-id="${item.id}" onclick="selectMatch('right', '${item.id}', this)">${item.text}</div>`).join('')}
+                            </div>
+                         </div>`;
+            }
+
+            html += `</div>`;
+            document.getElementById('quizQuestionArea').innerHTML = html;
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // Prevent multiple clicks
+            if(document.querySelector('.option-btn.correct') || document.querySelector('.option-btn.wrong')) return;
+
+            const correctIndex = quizData[currentQuizIndex].answer;
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                playSfx('correct');
+                currentState.quizScore += (100 / quizData.length);
+                document.getElementById('quizScoreDisplay').innerText = `Skor: ${Math.round(currentState.quizScore)}`;
+            } else {
+                btnElement.classList.add('wrong');
+                buttons[correctIndex].classList.add('correct');
+                playSfx('wrong');
+            }
+
+            document.getElementById('btnNextQuiz').style.display = 'inline-flex';
+        }
+
+        // Matching Logic
+        function selectMatch(side, id, el) {
+            // Ignore if already matched
+            if(el.classList.contains('matched')) return;
+
+            playSfx();
+
+            // Clear previous selection on same side
+            document.querySelectorAll(`.${side}-item`).forEach(item => {
+                if(!item.classList.contains('matched')) item.classList.remove('selected');
+            });
+            
+            el.classList.add('selected');
+
+            if (side === 'left') matchState.selectedLeft = {id, el};
+            if (side === 'right') matchState.selectedRight = {id, el};
+
+            checkMatch();
+        }
+
+        function checkMatch() {
+            if (matchState.selectedLeft && matchState.selectedRight) {
+                const pairs = quizData[currentQuizIndex].pairs;
+                const lId = matchState.selectedLeft.id;
+                const rId = matchState.selectedRight.id;
+
+                if (pairs[lId] === rId) {
+                    // Correct Match
+                    playSfx('correct');
+                    matchState.selectedLeft.el.classList.replace('selected', 'matched');
+                    matchState.selectedRight.el.classList.replace('selected', 'matched');
+                    matchState.matchedCount++;
+
+                    // Reset selection state
+                    matchState.selectedLeft = null;
+                    matchState.selectedRight = null;
+
+                    if (matchState.matchedCount === Object.keys(pairs).length) {
+                        currentState.quizScore += (100 / quizData.length);
+                        document.getElementById('quizScoreDisplay').innerText = `Skor: ${Math.round(currentState.quizScore)}`;
+                        showModal("Hebat!", "Semua pasangan cocok!");
+                        document.getElementById('btnNextQuiz').style.display = 'inline-flex';
+                    }
+                } else {
+                    // Wrong match
+                    playSfx('wrong');
+                    matchState.selectedLeft.el.classList.add('wrong');
+                    matchState.selectedRight.el.classList.add('wrong');
+                    
+                    setTimeout(() => {
+                        matchState.selectedLeft.el.classList.remove('selected', 'wrong');
+                        matchState.selectedRight.el.classList.remove('selected', 'wrong');
+                        matchState.selectedLeft = null;
+                        matchState.selectedRight = null;
+                    }, 800);
+                }
+            }
+        }
+
+        function nextQuiz() {
+            playSfx();
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                renderQuiz();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            currentState.quizCompleted = true;
+            currentState.quizScore = Math.round(currentState.quizScore);
+            saveData();
+            
+            let message = `Latihan selesai! Skor kamu: ${currentState.quizScore}. `;
+            if (currentState.quizScore >= 80) message += "Luar biasa! Pemahamanmu sangat baik.";
+            else message += "Coba pelajari materinya lagi untuk hasil yang lebih maksimal.";
+
+            document.getElementById('quizQuestionArea').innerHTML = `
+                <div class="score-display">
+                    <h3>Skor Akhir: ${currentState.quizScore} / 100</h3>
+                    <p class="text-muted" style="font-size:1rem; font-weight:normal; margin-top:10px;">${message}</p>
+                </div>
+            `;
+            document.getElementById('btnNextQuiz').style.display = 'none';
+            document.getElementById('quizCounter').style.display = 'none';
+            
+            // Show reflection btn
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.style.width = '100%';
+            btn.style.justifyContent = 'center';
+            btn.innerText = 'Lanjut ke Refleksi →';
+            btn.onclick = () => navigateTo('refleksi');
+            document.getElementById('quizQuestionArea').appendChild(btn);
+
+            // Trigger motivation box in reflection
+            document.getElementById('motivationBox').style.display = 'block';
+        }
+
+        /* ==========================================
+           STORAGE (Local Storage)
+           ========================================== */
+
+        function saveRefleksi() {
+            playSfx();
+            const text = document.getElementById('refleksiText').value;
+            if (text.trim() === "") {
+                showModal("Perhatian", "Silakan tulis kesimpulanmu terlebih dahulu.");
+                return;
+            }
+            localStorage.setItem('ddg_refleksi', text);
+            showModal("Berhasil", "Jurnal refleksi berhasil disimpan di perangkatmu!");
+            
+            // Otomatis pindah ke halaman Pengembang setelah 1.5 detik
+            setTimeout(() => {
+                closeModal();
+                navigateTo('pengembang');
+            }, 1500);
+        }
+
+        function saveData() {
+            localStorage.setItem('ddg_progress', JSON.stringify({
+                materiProgress: currentState.materiProgress,
+                quizScore: currentState.quizScore,
+                quizCompleted: currentState.quizCompleted
+            }));
+            updateDashboard();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('ddg_progress');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                currentState.materiProgress = parsed.materiProgress || [];
+                currentState.quizScore = parsed.quizScore || 0;
+                currentState.quizCompleted = parsed.quizCompleted || false;
+            }
+            
+            const savedRefleksi = localStorage.getItem('ddg_refleksi');
+            if(savedRefleksi) {
+                document.getElementById('refleksiText').value = savedRefleksi;
+            }
+
+            if(currentState.quizCompleted) {
+                document.getElementById('motivationBox').style.display = 'block';
+            }
+            
+            updateDashboard();
+            updateMainProgress();
+        }
+
+        /* ==========================================
+           INITIALIZATION
+           ========================================== */
+        
+        window.onload = () => {
+            loadData();
+            // Initialize first view
+            renderMateri();
+            updateDashboard();
+            
+            // Add click event for unlocking audio context (browsers require user interaction)
+            document.body.addEventListener('click', initAudio, { once: true });
+        };
+
+    </script>
+</body>
+</html>
