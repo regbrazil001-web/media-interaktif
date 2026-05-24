@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dasar Desain Grafis</title>
+    <title>Dasar Desain Grafis - SMKN 1 Tanjung Raya</title>
     <style>
-        /* ================= CSS RESET & VARIABLES ================= */
         :root {
             --primary-color: #1e40af; /* Blue 800 */
             --secondary-color: #3b82f6; /* Blue 500 */
@@ -61,7 +60,7 @@
         }
 
         .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-area h1 { color: var(--white); font-size: 1.2rem; margin: 0; }
+        .logo-area h1 { color: var(--white); font-size: 1.3rem; margin: 0; font-weight: 700; letter-spacing: 0.5px; }
         .logo-area p { color: #bfdbfe; font-size: 0.8rem; margin: 0; }
 
         nav ul {
@@ -133,15 +132,28 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* ================= PAGE TURN ANIMATION ================= */
-        .page-turn-next-out { animation: turnNextOut 0.4s forwards ease-in; transform-origin: left center; }
-        .page-turn-next-in { animation: turnNextIn 0.4s forwards ease-out; transform-origin: right center; }
-        .page-turn-prev-out { animation: turnPrevOut 0.4s forwards ease-in; transform-origin: right center; }
-        .page-turn-prev-in { animation: turnPrevIn 0.4s forwards ease-out; transform-origin: left center; }
+        /* Subtle page turn from the bottom right corner */
+        .page-turn-next-out { animation: turnNextOut 0.4s forwards ease-in-out; transform-origin: right bottom; }
+        .page-turn-next-in { animation: turnNextIn 0.4s forwards ease-in-out; transform-origin: left bottom; }
+        .page-turn-prev-out { animation: turnPrevOut 0.4s forwards ease-in-out; transform-origin: left bottom; }
+        .page-turn-prev-in { animation: turnPrevIn 0.4s forwards ease-in-out; transform-origin: right bottom; }
 
-        @keyframes turnNextOut { 0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } 100% { transform: perspective(1200px) rotateY(-90deg); opacity: 0; } }
-        @keyframes turnNextIn { 0% { transform: perspective(1200px) rotateY(90deg); opacity: 0; } 100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } }
-        @keyframes turnPrevOut { 0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } 100% { transform: perspective(1200px) rotateY(90deg); opacity: 0; } }
-        @keyframes turnPrevIn { 0% { transform: perspective(1200px) rotateY(-90deg); opacity: 0; } 100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; } }
+        @keyframes turnNextOut {
+            0% { transform: perspective(1200px) rotateY(0deg) rotateX(0deg) skewY(0deg); opacity: 1; }
+            100% { transform: perspective(1200px) rotateY(-8deg) rotateX(4deg) skewY(-2deg) translate(5px, -5px); opacity: 0; }
+        }
+        @keyframes turnNextIn {
+            0% { transform: perspective(1200px) rotateY(8deg) rotateX(-4deg) skewY(2deg) translate(-5px, 5px); opacity: 0; }
+            100% { transform: perspective(1200px) rotateY(0deg) rotateX(0deg) skewY(0deg); opacity: 1; }
+        }
+        @keyframes turnPrevOut {
+            0% { transform: perspective(1200px) rotateY(0deg) rotateX(0deg) skewY(0deg); opacity: 1; }
+            100% { transform: perspective(1200px) rotateY(8deg) rotateX(4deg) skewY(2deg) translate(-5px, -5px); opacity: 0; }
+        }
+        @keyframes turnPrevIn {
+            0% { transform: perspective(1200px) rotateY(-8deg) rotateX(-4deg) skewY(-2deg) translate(5px, 5px); opacity: 0; }
+            100% { transform: perspective(1200px) rotateY(0deg) rotateX(0deg) skewY(0deg); opacity: 1; }
+        }
 
         /* ================= COMPONENTS ================= */
         .card {
@@ -189,18 +201,12 @@
         .stat-card h3 { font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem; }
 
         /* ================= MATERI SECTION ================= */
-        .materi-container { display: flex; flex-direction: column; gap: 2rem; }
+        .materi-container { display: flex; flex-direction: column; gap: 2rem; transition: transform 0.4s ease-in-out; }
         .materi-content { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
         .materi-text { flex: 1; min-width: 300px; font-size: 1.1rem; }
         .materi-visual { flex: 1; min-width: 300px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); position: relative;}
         .materi-visual img { width: 100%; display: block; object-fit: cover; }
         
-        .audio-btn {
-            position: absolute; bottom: 10px; right: 10px;
-            background: var(--accent-color); color: white; border: none;
-            padding: 10px; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-md);
-        }
-
         .materi-nav { display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; }
 
         /* ================= LATIHAN SECTION ================= */
@@ -275,7 +281,8 @@
     <header>
         <div class="logo-area">
             <div>
-                <h1 style="font-size: 1.3rem;">Dasar Desain Grafis</h1>
+                <h1>Dasar Desain Grafis</h1>
+                <p>E-Book Interaktif | SMKN 1 Tanjung Raya</p>
             </div>
         </div>
         
@@ -341,8 +348,14 @@
         <!-- 2. MATERI -->
         <section id="materi" class="section-page">
             <div class="card materi-container">
-                <div class="materi-header">
-                    <h2 id="materiTitle">Judul Materi</h2>
+                <div class="materi-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <h2 id="materiTitle" style="margin: 0;">Judul Materi</h2>
+                        <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="playTTS()" title="Dengarkan Penjelasan">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            Dengarkan
+                        </button>
+                    </div>
                     <span class="text-muted" id="materiCounter">Halaman 1 / X</span>
                 </div>
                 
@@ -352,9 +365,6 @@
                     </div>
                     <div class="materi-visual">
                         <img id="materiImg" src="" alt="Visual Materi" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZTJlOGYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzY0NzQ4YiIgZmlsbC1hbmNob3I9Im1pZGRsZSI+R2FtYmFyIE1hdGVyaTwvdGV4dD48L3N2Zz4='">
-                        <button class="audio-btn" onclick="playTTS()" title="Dengarkan Penjelasan">
-                            <svg width="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                        </button>
                     </div>
                 </div>
 
@@ -412,10 +422,11 @@
                     <img src="https://images.unsplash.com/photo-1513258496099-481620d4ce8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Foto Pengembang" class="profile-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZTJlOGYwIj48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxNTAiIHI9IjE1MCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2NDc0OGIiIGZpbGwtYW5jaG9yPSJtaWRkbGUiPlByb2ZpbDwvdGV4dD48L3N2Zz4='">
                     <h3>HARMIDA GUSNIA PUTRI</h3>
                     <p class="text-muted">Pengembang E-Book Interaktif</p>
+                    <p style="font-weight: 600; margin-top: 5px;">SMK Negeri 1 Tanjung Raya</p>
                     <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;">
                     <p>Aplikasi E-Book Interaktif ini dikembangkan sebagai media pembelajaran mandiri mata pelajaran Dasar Desain Grafis. Dirancang untuk meningkatkan pengalaman belajar siswa melalui pendekatan interaktif, modern, dan menyenangkan.</p>
                     <div class="social-links">
-                        <a href="#" class="btn btn-outline" onclick="playSfx()">Hubungi Saya</a>
+                        <a href="#" class="btn btn-outline" onclick="playSfx()">Hubungi Pengembang</a>
                     </div>
                 </div>
             </div>
@@ -433,14 +444,10 @@
 
     <!-- Hidden Audio Data (Web Audio API will be used for SFX, HTML Audio for BGM fallback) -->
     <audio id="bgmAudio" loop>
-        <!-- Menggunakan lo-fi background music yang free -->
         <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
     </audio>
 
     <script>
-        /* ==========================================
-           STATE & DATA
-           ========================================== */
         
         let currentState = {
             section: 'beranda',
@@ -473,7 +480,7 @@
             {
                 title: "4. Unsur Desain: Warna (Color)",
                 content: "<p>Warna adalah elemen yang paling kuat dalam menarik perhatian dan membangkitkan emosi/psikologi audiens.</p><p>Pemilihan palet warna yang tepat menentukan 'mood' sebuah desain. Misalnya, warna biru merepresentasikan kepercayaan dan profesionalisme, merah untuk energi dan keberanian, sedangkan hijau erat kaitannya dengan alam dan ketenangan. Warna juga membedakan hierarki informasi.</p>",
-                img: "https://images.unsplash.com/photo-1502691857118-805def9cb84a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
                 tts: "Warna adalah elemen visual paling kuat untuk membangkitkan emosi, mengatur mood, dan menarik perhatian audiens."
             },
             {
@@ -485,13 +492,13 @@
             {
                 title: "6. Prinsip Desain: Keseimbangan (Balance)",
                 content: "<p>Keseimbangan mengatur bobot visual suatu elemen sehingga desain terlihat stabil. Ada dua jenis keseimbangan utama:</p><ul><li><b>Simetris (Symmetrical):</b> Bobot terbagi rata antara sisi kiri dan kanan (seperti bercermin). Terkesan formal dan klasik.</li><li><b>Asimetris (Asymmetrical):</b> Susunan tidak sama persis di kedua sisi, namun secara visual tetap stabil berkat permainan ukuran atau warna. Terkesan lebih modern dan dinamis.</li></ul>",
-                img: "https://images.unsplash.com/photo-1534069818815-546dbf7311ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                img: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
                 tts: "Keseimbangan membuat desain terlihat stabil. Bisa bersifat simetris yang terbagi rata, atau asimetris yang dinamis namun tetap stabil."
             },
             {
                 title: "7. Prinsip Desain: Kontras (Contrast)",
                 content: "<p>Kontras digunakan untuk membedakan elemen satu dengan yang lainnya dan untuk menonjolkan bagian yang paling penting (<i>Focal Point</i>).</p><p>Kontras bisa diciptakan melalui perbedaan ukuran (besar vs kecil), perbedaan warna (gelap vs terang), atau jenis font. Tanpa kontras, desain akan terlihat monoton dan audiens akan kebingungan mencari informasi utamanya.</p>",
-                img: "https://images.unsplash.com/photo-1605806616949-1e87b487bc2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                img: "https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
                 tts: "Kontras diciptakan melalui perbedaan warna atau ukuran yang mencolok, berfungsi untuk menonjolkan fokus utama desain."
             },
             {
@@ -515,7 +522,7 @@
             {
                 title: "11. Penerapan: Identitas Visual (Branding)",
                 content: "<p>Penerapan mendasar dari desain grafis adalah membangun wajah dari sebuah merek atau perusahaan agar mudah dikenali oleh publik.</p><p>Ini meliputi pembuatan <b>Logo, Kartu Nama, Kop Surat, Pedoman Warna (Brand Guidelines),</b> hingga desain seragam karyawan. Desainer bertugas merangkum visi-misi perusahaan ke dalam satu bentuk visual ikonik yang profesional.</p>",
-                img: "https://images.unsplash.com/photo-1634942537034-2b96cb838bb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                img: "", /* Dikosongkan sesuai permintaan pengguna */
                 tts: "Penerapan identitas visual meliputi pembuatan logo, kartu nama, dan brand guidelines untuk membangun citra sebuah perusahaan."
             },
             {
@@ -747,8 +754,16 @@
             const data = materiData[currentState.materiIndex];
             document.getElementById('materiTitle').innerText = data.title;
             document.getElementById('materiText').innerHTML = data.content;
-            document.getElementById('materiImg').src = data.img;
             document.getElementById('materiCounter').innerText = `Halaman ${currentState.materiIndex + 1} dari ${materiData.length}`;
+
+            // Handle image container visibility (empty check for slide 11)
+            const visualContainer = document.querySelector('.materi-visual');
+            if (data.img === "") {
+                visualContainer.style.display = 'none';
+            } else {
+                visualContainer.style.display = 'block';
+                document.getElementById('materiImg').src = data.img;
+            }
 
             // Button states
             document.getElementById('btnPrevMateri').disabled = (currentState.materiIndex === 0);
@@ -781,7 +796,7 @@
             // Hapus class animasi sebelumnya
             content.classList.remove('page-turn-next-out', 'page-turn-next-in', 'page-turn-prev-out', 'page-turn-prev-in');
 
-            // Terapkan animasi keluar (Out) seperti membalik kertas
+            // Terapkan animasi keluar (Out) seperti membalik kertas dari pojok kanan bawah
             if (dir === 1) {
                 content.classList.add('page-turn-next-out');
             } else {
@@ -809,7 +824,7 @@
                     content.classList.remove('page-turn-next-in', 'page-turn-prev-in');
                 }, 400);
 
-            }, 400); // Waktu jeda sesuai dengan durasi CSS @keyframes
+            }, 400); // Waktu jeda sesuai dengan durasi CSS @keyframes (0.4s)
         }
 
         /* ==========================================
